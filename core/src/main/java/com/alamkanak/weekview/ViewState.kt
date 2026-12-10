@@ -545,7 +545,7 @@ internal class ViewState {
 
     private fun updateDateRange() {
         val originX = currentOrigin.x
-        val daysFromOrigin = ceil(originX / dayWidth).toInt() * (-1)
+        val (daysFromOrigin, isPartiallyScrolled) = originDayOffset(originX, dayWidth)
 
         startPixel = if (isLtr) {
             timeColumnWidth + originX + dayWidth * daysFromOrigin
@@ -555,8 +555,7 @@ internal class ViewState {
 
         // If the user is scrolling, a new view becomes partially visible, so we must add an
         // additional date to the date range
-        val isNotScrolling = originX % dayWidth == 0f
-        val visibleDays = if (isNotScrolling) numberOfVisibleDays else numberOfVisibleDays + 1
+        val visibleDays = if (isPartiallyScrolled) numberOfVisibleDays + 1 else numberOfVisibleDays
 
         dateRange.clear()
 
